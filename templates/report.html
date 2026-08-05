@@ -1,0 +1,376 @@
+{% extends "base.html" %}
+
+{% block title %}
+Compliance Report
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+
+    <h1 class="display-4 fw-bold text-primary">
+        Compliance Assessment Report
+    </h1>
+
+    <p class="text-muted">
+        Assessment results and cybersecurity compliance summary.
+    </p>
+
+</div>
+
+<!-- Assessment Information -->
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h3 class="mb-4">
+            Assessment Details
+        </h3>
+
+        <div class="row">
+
+            <div class="col-md-3">
+
+                <strong>Organization</strong>
+
+                <p>{{ organization }}</p>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Assessor</strong>
+
+                <p>{{ assessor }}</p>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Department</strong>
+
+                <p>{{ department }}</p>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Date</strong>
+
+                <p>{{ assessment_date }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Dashboard Cards -->
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-3">
+
+        <div class="card text-center dashboard-card">
+
+            <div class="card-body">
+
+                <h5>Compliance Score</h5>
+
+                <h1 class="text-primary">
+
+                    {{ score }}%
+
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-center dashboard-card">
+
+            <div class="card-body">
+
+                <h5>Risk Level</h5>
+
+                {% if risk=="Low" %}
+
+                <span class="badge bg-success fs-6">
+
+                    {{ risk }}
+
+                </span>
+
+                {% elif risk=="Medium" %}
+
+                <span class="badge bg-warning text-dark fs-6">
+
+                    {{ risk }}
+
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-danger fs-6">
+
+                    {{ risk }}
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-center dashboard-card">
+
+            <div class="card-body">
+
+                <h5>Completed</h5>
+
+                <h1 class="text-success">
+
+                    {{ completed|length }}
+
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-center dashboard-card">
+
+            <div class="card-body">
+
+                <h5>Missing</h5>
+
+                <h1 class="text-danger">
+
+                    {{ missing|length }}
+
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Progress -->
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h4 class="mb-3">
+
+            Overall Compliance
+
+        </h4>
+
+        <div class="progress">
+
+            <div
+
+                class="progress-bar
+
+                {% if score>=90 %}
+                bg-success
+                {% elif score>=70 %}
+                bg-warning
+                {% else %}
+                bg-danger
+                {% endif %}
+
+                progress-bar-striped
+                progress-bar-animated"
+
+                role="progressbar"
+
+                style="width: {{ score }}%">
+
+                {{ score }}%
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Completed Controls -->
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h3 class="mb-3">
+
+            Completed Controls
+
+        </h3>
+
+        <ul class="list-group">
+
+            {% for item in completed %}
+
+            <li class="list-group-item">
+
+                ✅ {{ item }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- Missing Controls -->
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h3 class="mb-3">
+
+            Missing Controls
+
+        </h3>
+
+        <ul class="list-group">
+
+            {% for item in missing %}
+
+            <li class="list-group-item">
+
+                ❌ {{ item }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- Recommendations -->
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h3 class="mb-3">
+
+            Security Recommendations
+
+        </h3>
+
+        {% if recommendations %}
+
+        <ul class="list-group">
+
+            {% for recommendation in recommendations %}
+
+            <li class="list-group-item">
+
+                💡 {{ recommendation }}
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <div class="alert alert-success">
+
+            ✔ Excellent! All mapped controls have been implemented.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- Buttons -->
+
+<div class="d-flex gap-3 flex-wrap">
+
+<form action="/download_pdf" method="POST">
+
+    <input type="hidden" name="organization" value="{{ organization }}">
+    <input type="hidden" name="assessor" value="{{ assessor }}">
+    <input type="hidden" name="department" value="{{ department }}">
+    <input type="hidden" name="date" value="{{ assessment_date }}">
+    <input type="hidden" name="framework" value="{{ framework }}">
+    <input type="hidden" name="score" value="{{ score }}">
+    <input type="hidden" name="risk" value="{{ risk }}">
+
+    {% for item in completed %}
+    <input type="hidden" name="completed" value="{{ item }}">
+    {% endfor %}
+
+    {% for item in missing %}
+    <input type="hidden" name="missing" value="{{ item }}">
+    {% endfor %}
+
+    {% for item in recommendations %}
+    <input type="hidden" name="recommendations" value="{{ item }}">
+    {% endfor %}
+
+    <button class="btn btn-danger">
+
+        Download PDF
+
+    </button>
+
+</form>
+
+<a href="/history" class="btn btn-secondary">
+
+Assessment History
+
+</a>
+
+<a href="/dashboard" class="btn btn-dark">
+
+Dashboard
+
+</a>
+
+<a href="/" class="btn btn-primary">
+
+New Assessment
+
+</a>
+
+</div>
+
+{% endblock %}

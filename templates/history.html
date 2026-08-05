@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}
+Assessment History
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+
+    <h1 class="display-5 fw-bold text-primary">
+        Assessment History
+    </h1>
+
+    <p class="text-muted">
+
+        View all completed compliance assessments.
+
+    </p>
+
+</div>
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-body">
+
+        {% if assessments %}
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Organization</th>
+                        <th>Assessor</th>
+                        <th>Department</th>
+                        <th>Framework</th>
+                        <th>Score</th>
+                        <th>Risk</th>
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for assessment in assessments %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ assessment[0] }}</strong>
+                        </td>
+
+                        <td>{{ assessment[1] }}</td>
+
+                        <td>{{ assessment[2] }}</td>
+
+                        <td>
+
+                            <span class="badge bg-primary">
+
+                                {{ assessment[3] }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <strong>{{ assessment[4] }}%</strong>
+
+                        </td>
+
+                        <td>
+
+                            {% if assessment[5] == "Low" %}
+
+                                <span class="badge bg-success">
+
+                                    {{ assessment[5] }}
+
+                                </span>
+
+                            {% elif assessment[5] == "Medium" %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    {{ assessment[5] }}
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    {{ assessment[5] }}
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ assessment[6] }}</td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="text-center py-5">
+
+            <h3 class="text-muted">
+
+                No assessments found.
+
+            </h3>
+
+            <p>
+
+                Complete your first compliance assessment to see it here.
+
+            </p>
+
+            <a href="/" class="btn btn-primary">
+
+                Start Assessment
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<div class="text-center mt-4">
+
+    <a href="/dashboard" class="btn btn-outline-dark me-2">
+
+        Dashboard
+
+    </a>
+
+    <a href="/" class="btn btn-primary">
+
+        New Assessment
+
+    </a>
+
+</div>
+
+{% endblock %}

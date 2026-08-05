@@ -1,0 +1,173 @@
+body{
+
+    background:#f4f7fc;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+}
+
+.navbar{
+
+    padding:15px 0;
+
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+
+}
+
+.card{
+
+    border:none;
+
+    border-radius:18px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+
+}
+
+.dashboard-card h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+h1,h2,h3,h4{
+
+    font-weight:700;
+
+}
+
+.progress{
+
+    height:32px;
+
+    border-radius:20px;
+
+    background:#dee2e6;
+
+}
+
+.progress-bar{
+
+    font-weight:bold;
+
+}
+
+.btn{
+
+    border-radius:10px;
+
+    padding:10px 22px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.form-control,
+.form-select{
+
+    border-radius:10px;
+
+    padding:10px;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    box-shadow:0 0 10px rgba(13,110,253,.2);
+
+}
+
+.form-check{
+
+    padding:15px;
+
+    border-radius:10px;
+
+}
+
+.form-check:hover{
+
+    background:#eef4ff;
+
+}
+
+.badge{
+
+    padding:10px 18px;
+
+    font-size:15px;
+
+}
+
+.list-group-item{
+
+    border:none;
+
+    border-bottom:1px solid #eee;
+
+    padding:14px;
+
+}
+
+.list-group-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.table{
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+.alert{
+
+    border-radius:10px;
+
+}
+
+footer{
+
+    color:#888;
+
+    font-size:14px;
+
+    margin-top:50px;
+
+}
+
+.dashboard-card{
+
+    transition:.3s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+}

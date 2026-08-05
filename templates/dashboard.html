@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+
+    <h1 class="display-5 fw-bold text-primary">
+        Compliance Dashboard
+    </h1>
+
+    <p class="text-muted">
+        Monitor organizational compliance assessments and security posture.
+    </p>
+
+</div>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-lg-4">
+
+        <div class="card shadow-lg border-0 dashboard-card">
+
+            <div class="card-body text-center">
+
+                <div class="display-4 mb-3">
+                    📋
+                </div>
+
+                <h5 class="text-muted">
+                    Total Assessments
+                </h5>
+
+                <h1 class="display-4 fw-bold text-primary">
+                    {{ total }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card shadow-lg border-0 dashboard-card">
+
+            <div class="card-body text-center">
+
+                <div class="display-4 mb-3">
+                    📈
+                </div>
+
+                <h5 class="text-muted">
+                    Average Compliance
+                </h5>
+
+                <h1 class="display-4 fw-bold text-success">
+                    {{ average }}%
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card shadow-lg border-0 dashboard-card">
+
+            <div class="card-body text-center">
+
+                <div class="display-4 mb-3">
+                    ⚠️
+                </div>
+
+                <h5 class="text-muted">
+                    High Risk Assessments
+                </h5>
+
+                <h1 class="display-4 fw-bold text-danger">
+                    {{ high }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-body p-5">
+
+        <h3 class="mb-4">
+            Dashboard Overview
+        </h3>
+
+        <p class="text-secondary">
+
+            This dashboard provides a high-level overview of all cybersecurity
+            compliance assessments performed using CyberComply.
+
+        </p>
+
+        <div class="row mt-4">
+
+            <div class="col-md-4">
+
+                <div class="border rounded p-3 text-center">
+
+                    <h5 class="text-primary">
+                        ISO 27001
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Information Security Management
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="border rounded p-3 text-center">
+
+                    <h5 class="text-success">
+                        NIST CSF
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Cybersecurity Framework
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="border rounded p-3 text-center">
+
+                    <h5 class="text-danger">
+                        CIS Controls
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Critical Security Controls
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            <a href="/" class="btn btn-primary btn-lg me-3">
+                New Assessment
+            </a>
+
+            <a href="/history" class="btn btn-outline-dark btn-lg">
+                Assessment History
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
