@@ -1,92 +1,116 @@
 # 🛡️ CyberComply
 
-**CyberComply** is a Flask-based cybersecurity compliance assessment platform that enables organizations to evaluate their security posture against leading compliance frameworks including **ISO 27001**, **NIST Cybersecurity Framework (CSF)**, and **CIS Controls**.
+CyberComply is a web-based cybersecurity compliance assessment platform that helps organizations evaluate their security posture against leading cybersecurity frameworks.
 
-The platform generates compliance scores, identifies missing security controls, provides remediation recommendations, stores assessment history in a SQLite database, and exports professional PDF compliance reports.
+Users can perform compliance assessments, calculate compliance scores, determine organizational risk levels, generate recommendations, download professional PDF reports, and maintain a history of previous assessments.
 
 ---
 
-## Features
+## ✨ Features
 
-- ✅ Assess organizations against:
+- Assess organizations against:
   - ISO 27001
   - NIST Cybersecurity Framework (CSF)
   - CIS Controls
 
-- ✅ Calculate overall compliance score
+- Calculate overall compliance score
 
-- ✅ Automatic risk level classification
+- Automatic risk classification
   - Low
   - Medium
   - High
 
-- ✅ Identify implemented and missing security controls
+- Generate tailored recommendations for missing security controls
 
-- ✅ Generate security recommendations for missing controls
+- Download professional PDF compliance reports
 
-- ✅ Export compliance reports as PDF
+- Store assessment history using SQLite
 
-- ✅ Store assessment history using SQLite
-
-- ✅ Dashboard showing:
+- Dashboard showing:
   - Total assessments
   - Average compliance score
-  - Number of high-risk assessments
+  - High-risk assessments
 
-- ✅ Responsive Bootstrap user interface
+- Responsive Bootstrap user interface
 
 ---
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 - Python
 - Flask
+- SQLite
 - HTML5
 - CSS3
 - Bootstrap 5
-- Jinja2
-- SQLite
 - ReportLab
+- Jinja2
 
 ---
 
-## Project Structure
+## 📸 Screenshots
 
-```
+### Home Page
+
+![Home Page](home.png.png)
+
+---
+
+### Compliance Assessment
+
+![Assessment](assessment.png.png)
+
+---
+
+### Compliance Report
+
+![Report](report.png.png)
+
+---
+
+### Dashboard
+
+![Dashboard](dashboard.png.png)
+
+---
+
+### Assessment History
+
+![History](history.png.png)
+
+---
+
+## 📂 Project Structure
+
+```text
 CyberComply/
 │
 ├── app.py
-├── controls.py
 ├── database.py
-├── pdf_generator.py
+├── controls.py
 ├── recommendations.py
+├── pdf_generator.py
 ├── requirements.txt
+├── README.md
 │
 ├── templates/
-│   ├── base.html
-│   ├── index.html
-│   ├── assessment.html
-│   ├── report.html
-│   ├── dashboard.html
-│   └── history.html
 │
 ├── static/
-│   └── style.css
 │
-└── README.md
+└── screenshots/
 ```
 
 ---
 
-## Installation
+## 🚀 Installation
 
 Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/CyberComply.git
+git clone https://github.com/inayahuni22/CyberComply.git
 ```
 
-Navigate to the project
+Move into the project
 
 ```bash
 cd CyberComply
@@ -98,18 +122,12 @@ Create a virtual environment
 python -m venv venv
 ```
 
-Activate the virtual environment
+Activate it
 
-### Windows
+Windows
 
 ```bash
 venv\Scripts\activate
-```
-
-### macOS/Linux
-
-```bash
-source venv/bin/activate
 ```
 
 Install dependencies
@@ -124,7 +142,7 @@ Run the application
 python app.py
 ```
 
-Open your browser and visit
+Open your browser
 
 ```
 http://127.0.0.1:5000
@@ -132,54 +150,15 @@ http://127.0.0.1:5000
 
 ---
 
-## Screenshots
-
-### Home Page
-
-*(Add screenshot here)*
-
----
-
-### Assessment Page
-
-*(Add screenshot here)*
-
----
-
-### Compliance Report
-
-*(Add screenshot here)*
-
----
-
-### Dashboard
-
-*(Add screenshot here)*
-
----
-
-### Assessment History
-
-*(Add screenshot here)*
-
----
-
-### PDF Report
-
-*(Add screenshot here)*
-
----
-
 ## Future Improvements
 
-- User authentication and role-based access control
-- Organization management
-- Additional compliance frameworks
-- Interactive analytics and charts
-- REST API integration
-- Cloud deployment
+- User authentication
 - Multi-user support
-- Email report delivery
+- More cybersecurity frameworks
+- Charts and analytics
+- Export to Excel
+- Cloud database deployment
+- REST API integration
 
 ---
 
@@ -188,6 +167,5 @@ http://127.0.0.1:5000
 **Inayah Imran**
 
 Final-year Computer Science (Cybersecurity) Student
-University of Wollongong in Dubai
 
-GitHub: https://github.com/inayahuni22
+University of Wollongong in Dubai
