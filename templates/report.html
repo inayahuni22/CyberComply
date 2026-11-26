@@ -1,376 +1,161 @@
 {% extends "base.html" %}
 
-{% block title %}
-Compliance Report
-{% endblock %}
+{% block title %}Compliance report{% endblock %}
 
 {% block content %}
 
-<div class="text-center mb-5">
+{% set prefix = framework.split()[0]|upper %}
 
-    <h1 class="display-4 fw-bold text-primary">
-        Compliance Assessment Report
-    </h1>
-
-    <p class="text-muted">
-        Assessment results and cybersecurity compliance summary.
-    </p>
-
+<div class="page-head">
+    <h1>Compliance report: {{ framework }}</h1>
+    <span class="ref">{{ assessment_date }}</span>
 </div>
 
-<!-- Assessment Information -->
+<section class="panel">
+    <header class="panel-head">
+        <span class="no">1.</span>
+        <h2>Engagement</h2>
+    </header>
 
-<div class="card mb-4">
+    <dl class="fields">
+        <div><dt>Organization</dt><dd>{{ organization }}</dd></div>
+        <div><dt>Assessor</dt><dd>{{ assessor }}</dd></div>
+        <div><dt>Department</dt><dd>{{ department }}</dd></div>
+        <div><dt>Framework</dt><dd><span class="chip fw-{{ framework.split()[0]|lower }}">{{ framework }}</span></dd></div>
+        <div><dt>Date</dt><dd>{{ assessment_date }}</dd></div>
+    </dl>
+</section>
 
-    <div class="card-body">
+<section class="panel">
+    <header class="panel-head">
+        <span class="no">2.</span>
+        <h2>Result</h2>
+    </header>
 
-        <h3 class="mb-4">
-            Assessment Details
-        </h3>
-
-        <div class="row">
-
-            <div class="col-md-3">
-
-                <strong>Organization</strong>
-
-                <p>{{ organization }}</p>
-
-            </div>
-
-            <div class="col-md-3">
-
-                <strong>Assessor</strong>
-
-                <p>{{ assessor }}</p>
-
-            </div>
-
-            <div class="col-md-3">
-
-                <strong>Department</strong>
-
-                <p>{{ department }}</p>
-
-            </div>
-
-            <div class="col-md-3">
-
-                <strong>Date</strong>
-
-                <p>{{ assessment_date }}</p>
-
-            </div>
-
+    <div class="panel-body">
+        <div class="score">
+            <div class="score-figure risk-{{ risk|lower }}">{{ score }}<small>%</small></div>
+            <dl class="score-meta">
+                <dt>Risk</dt>
+                <dd><span class="tag risk-{{ risk|lower }}">{{ risk }}</span></dd>
+                <dt>In place</dt>
+                <dd>{{ completed|length }} of {{ total }}</dd>
+                <dt>Gaps</dt>
+                <dd>{{ missing|length }}</dd>
+            </dl>
         </div>
 
-    </div>
+        <ol class="segbar" aria-label="Control results in framework order">
+            {% for control in controls %}
+            {% set cid = prefix ~ "-" ~ "%02d"|format(loop.index) %}
+            {% set ok = control in completed %}
+            <li title="{{ cid }} {{ control }}: {{ 'in place' if ok else 'gap' }}">
+                <span class="seg {{ 'pass' if ok else 'gap' }}"></span>
+                <span class="lbl">{{ cid }}</span>
+            </li>
+            {% endfor %}
+        </ol>
 
-</div>
-
-<!-- Dashboard Cards -->
-
-<div class="row g-4 mb-5">
-
-    <div class="col-md-3">
-
-        <div class="card text-center dashboard-card">
-
-            <div class="card-body">
-
-                <h5>Compliance Score</h5>
-
-                <h1 class="text-primary">
-
-                    {{ score }}%
-
-                </h1>
-
-            </div>
-
+        <div class="legend">
+            <span><i class="pass"></i>In place</span>
+            <span><i class="gap"></i>Gap</span>
         </div>
-
     </div>
+</section>
 
-    <div class="col-md-3">
+<section class="panel">
+    <header class="panel-head">
+        <span class="no">3.</span>
+        <h2>Controls in place</h2>
+        <span class="aside mono">{{ completed|length }}</span>
+    </header>
 
-        <div class="card text-center dashboard-card">
-
-            <div class="card-body">
-
-                <h5>Risk Level</h5>
-
-                {% if risk=="Low" %}
-
-                <span class="badge bg-success fs-6">
-
-                    {{ risk }}
-
-                </span>
-
-                {% elif risk=="Medium" %}
-
-                <span class="badge bg-warning text-dark fs-6">
-
-                    {{ risk }}
-
-                </span>
-
-                {% else %}
-
-                <span class="badge bg-danger fs-6">
-
-                    {{ risk }}
-
-                </span>
-
+    <div class="panel-body flush">
+        {% if completed %}
+        <table class="ledger">
+            <thead>
+                <tr><th>ID</th><th>Control</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for control in controls %}
+                {% if control in completed %}
+                <tr>
+                    <td class="id">{{ prefix }}-{{ "%02d"|format(loop.index) }}</td>
+                    <td>{{ control }}</td>
+                    <td class="status"><span class="tag ok">In place</span></td>
+                </tr>
                 {% endif %}
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-3">
-
-        <div class="card text-center dashboard-card">
-
-            <div class="card-body">
-
-                <h5>Completed</h5>
-
-                <h1 class="text-success">
-
-                    {{ completed|length }}
-
-                </h1>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-3">
-
-        <div class="card text-center dashboard-card">
-
-            <div class="card-body">
-
-                <h5>Missing</h5>
-
-                <h1 class="text-danger">
-
-                    {{ missing|length }}
-
-                </h1>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Progress -->
-
-<div class="card mb-4">
-
-    <div class="card-body">
-
-        <h4 class="mb-3">
-
-            Overall Compliance
-
-        </h4>
-
-        <div class="progress">
-
-            <div
-
-                class="progress-bar
-
-                {% if score>=90 %}
-                bg-success
-                {% elif score>=70 %}
-                bg-warning
-                {% else %}
-                bg-danger
-                {% endif %}
-
-                progress-bar-striped
-                progress-bar-animated"
-
-                role="progressbar"
-
-                style="width: {{ score }}%">
-
-                {{ score }}%
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Completed Controls -->
-
-<div class="card mb-4">
-
-    <div class="card-body">
-
-        <h3 class="mb-3">
-
-            Completed Controls
-
-        </h3>
-
-        <ul class="list-group">
-
-            {% for item in completed %}
-
-            <li class="list-group-item">
-
-                ✅ {{ item }}
-
-            </li>
-
-            {% endfor %}
-
-        </ul>
-
-    </div>
-
-</div>
-
-<!-- Missing Controls -->
-
-<div class="card mb-4">
-
-    <div class="card-body">
-
-        <h3 class="mb-3">
-
-            Missing Controls
-
-        </h3>
-
-        <ul class="list-group">
-
-            {% for item in missing %}
-
-            <li class="list-group-item">
-
-                ❌ {{ item }}
-
-            </li>
-
-            {% endfor %}
-
-        </ul>
-
-    </div>
-
-</div>
-
-<!-- Recommendations -->
-
-<div class="card mb-4">
-
-    <div class="card-body">
-
-        <h3 class="mb-3">
-
-            Security Recommendations
-
-        </h3>
-
-        {% if recommendations %}
-
-        <ul class="list-group">
-
-            {% for recommendation in recommendations %}
-
-            <li class="list-group-item">
-
-                💡 {{ recommendation }}
-
-            </li>
-
-            {% endfor %}
-
-        </ul>
-
+                {% endfor %}
+            </tbody>
+        </table>
         {% else %}
-
-        <div class="alert alert-success">
-
-            ✔ Excellent! All mapped controls have been implemented.
-
-        </div>
-
+        <p class="empty">No controls were marked as in place.</p>
         {% endif %}
-
     </div>
+</section>
 
-</div>
+<section class="panel">
+    <header class="panel-head">
+        <span class="no">4.</span>
+        <h2>Gaps</h2>
+        <span class="aside mono">{{ missing|length }}</span>
+    </header>
 
-<!-- Buttons -->
+    <div class="panel-body flush">
+        {% if missing %}
+        <div class="table-scroll">
+            <table class="ledger">
+                <thead>
+                    <tr><th>ID</th><th>Control</th><th>Status</th><th>Recommendation</th></tr>
+                </thead>
+                <tbody>
+                    {% for control in controls %}
+                    {% if control in missing %}
+                    <tr>
+                        <td class="id">{{ prefix }}-{{ "%02d"|format(loop.index) }}</td>
+                        <td>{{ control }}</td>
+                        <td class="status"><span class="tag bad">Gap</span></td>
+                        <td>{{ recommendation_map.get(control, "") }}</td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty">No gaps. All controls in this framework are in place.</p>
+        {% endif %}
+    </div>
+</section>
 
-<div class="d-flex gap-3 flex-wrap">
+<div class="actions">
+    <form action="/download_pdf" method="POST">
 
-<form action="/download_pdf" method="POST">
+        <input type="hidden" name="organization" value="{{ organization }}">
+        <input type="hidden" name="assessor" value="{{ assessor }}">
+        <input type="hidden" name="department" value="{{ department }}">
+        <input type="hidden" name="date" value="{{ assessment_date }}">
+        <input type="hidden" name="framework" value="{{ framework }}">
+        <input type="hidden" name="score" value="{{ score }}">
+        <input type="hidden" name="risk" value="{{ risk }}">
 
-    <input type="hidden" name="organization" value="{{ organization }}">
-    <input type="hidden" name="assessor" value="{{ assessor }}">
-    <input type="hidden" name="department" value="{{ department }}">
-    <input type="hidden" name="date" value="{{ assessment_date }}">
-    <input type="hidden" name="framework" value="{{ framework }}">
-    <input type="hidden" name="score" value="{{ score }}">
-    <input type="hidden" name="risk" value="{{ risk }}">
+        {% for item in completed %}
+        <input type="hidden" name="completed" value="{{ item }}">
+        {% endfor %}
 
-    {% for item in completed %}
-    <input type="hidden" name="completed" value="{{ item }}">
-    {% endfor %}
+        {% for item in missing %}
+        <input type="hidden" name="missing" value="{{ item }}">
+        {% endfor %}
 
-    {% for item in missing %}
-    <input type="hidden" name="missing" value="{{ item }}">
-    {% endfor %}
+        {% for item in recommendations %}
+        <input type="hidden" name="recommendations" value="{{ item }}">
+        {% endfor %}
 
-    {% for item in recommendations %}
-    <input type="hidden" name="recommendations" value="{{ item }}">
-    {% endfor %}
+        <button class="btn" type="submit">Download PDF</button>
+    </form>
 
-    <button class="btn btn-danger">
-
-        Download PDF
-
-    </button>
-
-</form>
-
-<a href="/history" class="btn btn-secondary">
-
-Assessment History
-
-</a>
-
-<a href="/dashboard" class="btn btn-dark">
-
-Dashboard
-
-</a>
-
-<a href="/" class="btn btn-primary">
-
-New Assessment
-
-</a>
-
+    <a href="/" class="btn secondary">New assessment</a>
+    <a href="/history" class="btn secondary">History</a>
 </div>
 
 {% endblock %}

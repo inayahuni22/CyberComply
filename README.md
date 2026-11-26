@@ -1,171 +1,106 @@
-# 🛡️ CyberComply
+# CyberComply
 
-CyberComply is a web-based cybersecurity compliance assessment platform that helps organizations evaluate their security posture against leading cybersecurity frameworks.
+A web-based cybersecurity compliance assessment tool. An assessor records which controls an organisation has in place against ISO 27001, NIST CSF or CIS Controls, and CyberComply produces a compliance score, a risk rating, the gaps with recommendations, and a downloadable PDF report.
 
-Users can perform compliance assessments, calculate compliance scores, determine organizational risk levels, generate recommendations, download professional PDF reports, and maintain a history of previous assessments.
+![Compliance report](docs/report.png)
 
----
+## Features
 
-## ✨ Features
+- **Three frameworks:** ISO 27001, NIST Cybersecurity Framework (CSF) and CIS Controls, each with its own control set and IDs (for example `NIST-05`).
+- **Scoring and risk rating:** the score is the share of controls in place. 90% or more is Low risk, 70% or more is Medium, and anything lower is High.
+- **Gap analysis:** every missing control is listed with a specific recommendation.
+- **Report view:** the score, the risk rating, and a segmented bar showing each control as in place or a gap.
+- **PDF export:** a styled report matching the web view, generated with ReportLab.
+- **History and dashboard:** every assessment is stored in SQLite, with total assessments, average score and high-risk count shown on the home page and dashboard.
 
-- Assess organizations against:
-  - ISO 27001
-  - NIST Cybersecurity Framework (CSF)
-  - CIS Controls
+## Screenshots
 
-- Calculate overall compliance score
+### New assessment and recent results
+![Home page](docs/home.png)
 
-- Automatic risk classification
-  - Low
-  - Medium
-  - High
+### Control checklist
+![Assessment](docs/assessment.png)
 
-- Generate tailored recommendations for missing security controls
+### PDF report
+![PDF report](docs/pdf.png)
 
-- Download professional PDF compliance reports
+## How it works
 
-- Store assessment history using SQLite
+1. The assessor enters the organisation, assessor name, department and framework.
+2. They tick each control that is in place.
+3. The app calculates the score, assigns a risk level, looks up recommendations for the gaps, and saves the result.
+4. The report can be downloaded as a PDF.
 
-- Dashboard showing:
-  - Total assessments
-  - Average compliance score
-  - High-risk assessments
+## Tech stack
 
-- Responsive Bootstrap user interface
+- Python and Flask
+- SQLite for assessment history
+- Jinja2 templates with a hand-written stylesheet (no CSS framework)
+- ReportLab for PDF generation
 
----
-
-## 🛠️ Technologies Used
-
-- Python
-- Flask
-- SQLite
-- HTML5
-- CSS3
-- Bootstrap 5
-- ReportLab
-- Jinja2
-
----
-
-## 📸 Screenshots
-
-### Home Page
-
-![Home Page](home.png.png)
-
----
-
-### Compliance Assessment
-
-![Assessment](assessment.png.png)
-
----
-
-### Compliance Report
-
-![Report](report.png.png)
-
----
-
-### Dashboard
-
-![Dashboard](dashboard.png.png)
-
----
-
-### Assessment History
-
-![History](history.png.png)
-
----
-
-## 📂 Project Structure
-
-```text
-CyberComply/
-│
-├── app.py
-├── database.py
-├── controls.py
-├── recommendations.py
-├── pdf_generator.py
-├── requirements.txt
-├── README.md
-│
-├── templates/
-│
-├── static/
-│
-└── screenshots/
-```
-
----
-
-## 🚀 Installation
-
-Clone the repository
+## Run it
 
 ```bash
-git clone https://github.com/inayahuni22/CyberComply.git
-```
-
-Move into the project
-
-```bash
-cd CyberComply
-```
-
-Create a virtual environment
-
-```bash
+git clone https://github.com/inayahuni22/cybercomply.git
+cd cybercomply
 python -m venv venv
 ```
 
-Activate it
+Activate the virtual environment.
 
-Windows
+Windows (PowerShell):
 
-```bash
-venv\Scripts\activate
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-Install dependencies
+macOS / Linux:
 
 ```bash
-pip install -r requirements.txt
+source venv/bin/activate
 ```
 
-Run the application
+Install the dependencies and start the app:
 
 ```bash
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open your browser
+Then open `http://127.0.0.1:5000`.
 
+## Project structure
+
+```text
+cybercomply/
+├── app.py               Flask routes and scoring
+├── controls.py          control lists for each framework
+├── recommendations.py   recommendation for each control
+├── database.py          SQLite storage and dashboard figures
+├── pdf_generator.py     PDF report
+├── templates/           page templates
+├── static/              stylesheet
+├── docs/                screenshots
+└── requirements.txt
 ```
-http://127.0.0.1:5000
-```
 
----
+## Limitations
 
-## Future Improvements
+- Every control carries equal weight, so the score is a simple percentage. Real assessments weight controls by importance and evidence.
+- The control lists are a simplified subset of each framework, not the full official control catalogues.
+- There are no user accounts, and all assessments share one local database.
 
-- User authentication
-- Multi-user support
-- More cybersecurity frameworks
-- Charts and analytics
-- Export to Excel
-- Cloud database deployment
-- REST API integration
+## Possible next steps
 
----
+- Weight controls by risk and map each one to its official reference (for example ISO 27001 Annex A).
+- Allow partial compliance and evidence notes per control.
+- Add user accounts and per-organisation history.
+- Show score trends over time for repeat assessments.
+
+## AI disclosure
+
+The original application was written by me. The UI and PDF redesign was carried out with Claude Code, working from design direction and step-by-step review by me.
 
 ## Author
 
-**Inayah Imran**
-
-Final-year Computer Science (Cybersecurity) Student
-
-University of Wollongong in Dubai
+**Inayah Imran**, final-year Computer Science (Cybersecurity) student, University of Wollongong in Dubai

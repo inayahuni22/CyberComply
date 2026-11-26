@@ -18,9 +18,16 @@ create_database()
 
 @app.route("/")
 def home():
+    total, average, high = get_dashboard_data()
+
     return render_template(
         "index.html",
-        frameworks=frameworks.keys()
+        frameworks=frameworks.keys(),
+        assessments=get_assessments(),
+        total=total,
+        average=average,
+        high=high,
+        today=datetime.now().strftime("%Y-%m-%d")
     )
 
 
@@ -40,7 +47,8 @@ def assessment():
         controls=controls,
         organization=organization,
         assessor=assessor,
-        department=department
+        department=department,
+        today=datetime.now().strftime("%Y-%m-%d")
     )
 
 
@@ -106,7 +114,10 @@ def report():
         completed=completed,
         missing=missing,
         total=total_controls,
-        recommendations=recommendation_list
+        recommendations=recommendation_list,
+        controls=frameworks[framework],
+        recommendation_map=recommendations,
+        today=datetime.now().strftime("%Y-%m-%d")
     )
 
 
@@ -139,7 +150,8 @@ def history():
 
     return render_template(
         "history.html",
-        assessments=assessments
+        assessments=assessments,
+        today=datetime.now().strftime("%Y-%m-%d")
     )
 
 @app.route("/dashboard")
@@ -151,7 +163,8 @@ def dashboard():
         "dashboard.html",
         total=total,
         average=average,
-        high=high
+        high=high,
+        today=datetime.now().strftime("%Y-%m-%d")
     )
 
 if __name__ == "__main__":

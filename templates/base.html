@@ -1,59 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CyberComply{% endblock %} · CyberComply</title>
 
-    <title>{% block title %}CyberComply{% endblock %}</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<nav class="navbar navbar-dark bg-dark shadow-sm">
-
-    <div class="container">
-
-        <a class="navbar-brand fw-bold" href="/">
-
-            <i class="bi bi-shield-lock-fill text-info"></i>
-
-            CyberComply
-
+{% set path = request.path %}
+<header class="topnav">
+    <div class="wrap">
+        <a class="brand" href="/" aria-label="CyberComply home">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="13" height="13" fill="none" stroke="#FFFFFF"/>
+                <rect x="7" y="0" width="7" height="14" fill="#0E9F6E"/>
+            </svg>
+            <span class="word">CYBERCOMPLY</span>
+            <span class="tag">Compliance assessment</span>
         </a>
 
+        <nav aria-label="Main">
+            <a href="/" {% if path in ['/', '/assessment', '/report'] %}class="active" aria-current="page"{% endif %}>New assessment</a>
+            <a href="/dashboard" {% if path == '/dashboard' %}class="active" aria-current="page"{% endif %}>Dashboard</a>
+            <a href="/history" {% if path == '/history' %}class="active" aria-current="page"{% endif %}>History</a>
+        </nav>
+
+        {% if today %}
+        <span class="today">{{ today }}</span>
+        {% endif %}
     </div>
+</header>
 
-</nav>
+<main class="wrap">
+    {% block content %}{% endblock %}
+</main>
 
-<div class="container mt-5">
-
-    {% block content %}
-    {% endblock %}
-
-</div>
-
-<footer class="text-center text-muted mt-5 mb-4">
-
-    <hr>
-
-    CyberComply © 2026 | Compliance Assessment Platform
-
+<footer>
+    <div class="wrap">CyberComply · ISO 27001, NIST CSF, CIS Controls</div>
 </footer>
 
 </body>
-
 </html>

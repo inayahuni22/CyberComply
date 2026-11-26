@@ -1,129 +1,77 @@
 {% extends "base.html" %}
 
-{% block title %}
-Assessment
-{% endblock %}
+{% block title %}{{ framework }} assessment{% endblock %}
 
 {% block content %}
 
-<div class="text-center mb-5">
+{% set prefix = framework.split()[0]|upper %}
 
-    <h1 class="display-5 fw-bold text-primary">
-        {{ framework }} Assessment
-    </h1>
-
-    <p class="text-muted">
-        Select the cybersecurity controls currently implemented by your organization.
-    </p>
-
+<div class="page-head">
+    <h1>{{ framework }} assessment</h1>
+    <span class="ref">{{ controls|length }} controls</span>
 </div>
 
-<div class="card shadow-lg border-0 mb-4">
+<section class="panel">
+    <header class="panel-head">
+        <span class="no">1.</span>
+        <h2>Engagement</h2>
+    </header>
 
-    <div class="card-body">
+    <dl class="fields">
+        <div><dt>Organization</dt><dd>{{ organization }}</dd></div>
+        <div><dt>Assessor</dt><dd>{{ assessor }}</dd></div>
+        <div><dt>Department</dt><dd>{{ department }}</dd></div>
+        <div><dt>Framework</dt><dd><span class="chip fw-{{ framework.split()[0]|lower }}">{{ framework }}</span></dd></div>
+    </dl>
+</section>
 
-        <h4 class="mb-4">
-            Assessment Information
-        </h4>
+<form action="/report" method="POST">
 
-        <div class="row">
+    <input type="hidden" name="framework" value="{{ framework }}">
+    <input type="hidden" name="organization" value="{{ organization }}">
+    <input type="hidden" name="assessor" value="{{ assessor }}">
+    <input type="hidden" name="department" value="{{ department }}">
 
-            <div class="col-md-4">
+    <section class="panel">
+        <header class="panel-head">
+            <span class="no">2.</span>
+            <h2>Controls tested</h2>
+            <span class="aside">Tick each control that is in place</span>
+        </header>
 
-                <div class="border rounded p-3">
-
-                    <h6 class="text-muted">
-                        Organization
-                    </h6>
-
-                    <h5>{{ organization }}</h5>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="border rounded p-3">
-
-                    <h6 class="text-muted">
-                        Assessor
-                    </h6>
-
-                    <h5>{{ assessor }}</h5>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="border rounded p-3">
-
-                    <h6 class="text-muted">
-                        Department
-                    </h6>
-
-                    <h5>{{ department }}</h5>
-
-                </div>
-
-            </div>
-
+        <div class="panel-body flush">
+            <table class="ledger checklist">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Control</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for control in controls %}
+                    <tr>
+                        <td class="id">{{ prefix }}-{{ "%02d"|format(loop.index) }}</td>
+                        <td>
+                            <label for="control{{ loop.index }}">
+                                <input
+                                    type="checkbox"
+                                    name="completed_controls"
+                                    value="{{ control }}"
+                                    id="control{{ loop.index }}">
+                                {{ control }}
+                            </label>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
+    </section>
 
+    <div class="actions">
+        <button class="btn" type="submit">Generate report</button>
+        <a href="/" class="btn secondary">Cancel</a>
     </div>
-
-</div>
-
-<div class="card shadow-lg border-0">
-
-    <div class="card-body">
-
-        <h4 class="mb-4">
-            Compliance Controls
-        </h4>
-
-        <form action="/report" method="POST">
-
-            <input type="hidden" name="framework" value="{{ framework }}">
-            <input type="hidden" name="organization" value="{{ organization }}">
-            <input type="hidden" name="assessor" value="{{ assessor }}">
-            <input type="hidden" name="department" value="{{ department }}">
-
-            {% for control in controls %}
-
-            <div class="form-check border rounded p-3 mb-3">
-
-                <input
-                    class="form-check-input"
-                    type="checkbox"
-                    name="completed_controls"
-                    value="{{ control }}"
-                    id="control{{ loop.index }}">
-
-                <label
-                    class="form-check-label ms-2 fw-semibold"
-                    for="control{{ loop.index }}">
-
-                    {{ control }}
-
-                </label>
-
-            </div>
-
-            {% endfor %}
-
-            <button class="btn btn-success btn-lg w-100 mt-3">
-
-                Generate Compliance Report
-
-            </button>
-
-        </form>
-
-    </div>
-
-</div>
+</form>
 
 {% endblock %}
